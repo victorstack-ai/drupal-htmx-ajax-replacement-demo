@@ -1,0 +1,45 @@
+<div class="htmx-demo-wrapper">
+  <h1>HTMX vs. Drupal Ajax Demo</h1>
+  
+  <p>
+    This page demonstrates how HTMX can replace the traditional <code>Drupal.ajax</code> library
+    for simple interactions. Instead of sending JSON commands, the server returns HTML.
+  </p>
+
+  <div class="card">
+    <h3>Demo: Click to Load</h3>
+    <p>Clicking the button below sends a request to <code>/htmx-demo/time</code>. HTMX swaps the response into the container below.</p>
+    
+    <!-- HTMX Attributes:
+         hx-get: The URL to fetch.
+         hx-target: Where to put the response.
+         hx-swap: How to swap it (innerHTML is default, but explicit here). 
+    -->
+    <button type="button" 
+            class="button button--primary"
+            hx-get="/htmx-demo/time" 
+            hx-target="#time-container" 
+            hx-swap="innerHTML">
+      Get Server Time (HTMX)
+    </button>
+    
+    <div id="time-container" style="margin-top: 20px; min-height: 60px; border: 1px dashed #ccc; padding: 10px; display: flex; align-items: center; justify-content: center;">
+      <em>Time will appear here...</em>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="comparison">
+    <h3>The "Replacement Initiative" Concept</h3>
+    <p>
+      <strong>Drupal Ajax (Legacy):</strong><br>
+      Client -> Request -> Server builds AjaxResponse -> Returns JSON [{"command": "insert", "method": "html", ...}] -> Client parses JSON -> Client executes jQuery DOM manipulation.
+    </p>
+    <p>
+      <strong>HTMX (Future Core?):</strong><br>
+      Client (Declarative HTML) -> Request -> Server returns standard HTML -> HTMX swaps DOM.<br>
+      <em>Result: Less Javascript to maintain, simpler backend controllers, better performance.</em>
+    </p>
+  </div>
+</div>

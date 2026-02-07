@@ -1,0 +1,39 @@
+{
+  "name": "victorstack-ai/drupal-htmx-ajax-replacement-demo",
+  "description": "Demo project exploring the migration from Drupal's jQuery Ajax to an HTMX-based subsystem.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "drupal/core": "^10.3 || ^11"
+  },
+  "require-dev": {
+    "drupal/core-dev": "^10.3 || ^11"
+  },
+  "autoload": {
+    "psr-4": {
+      "Drupal\\drupal_htmx_ajax_replacement_demo\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Drupal\\Tests\\": "vendor/drupal/core/tests/Drupal/Tests",
+      "Drupal\\TestTools\\": "vendor/drupal/core/tests/Drupal/TestTools"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "drupal/core-composer-scaffold": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true,
+      "php-http/discovery": true,
+      "tbachert/spi": true
+    }
+  },
+  "extra": {
+    "drupal-scaffold": {
+      "file-mapping": {
+        "[web-root]/README.md": false
+      }
+    }
+  }
+}

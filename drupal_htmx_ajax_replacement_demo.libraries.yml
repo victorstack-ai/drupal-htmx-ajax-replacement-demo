@@ -1,0 +1,5 @@
+htmx:
+  version: 2.0.0
+  js:
+    https://unpkg.com/htmx.org@2.0.0: { type: external, minified: true }
+  header: true

@@ -1,0 +1,14 @@
+drupal_htmx_ajax_replacement_demo.demo:
+  path: '/htmx-demo'
+  defaults:
+    _controller: '\Drupal\drupal_htmx_ajax_replacement_demo\Controller\HtmxDemoController::index'
+    _title: 'HTMX Demo'
+  requirements:
+    _permission: 'access content'
+
+drupal_htmx_ajax_replacement_demo.time:
+  path: '/htmx-demo/time'
+  defaults:
+    _controller: '\Drupal\drupal_htmx_ajax_replacement_demo\Controller\HtmxDemoController::time'
+  requirements:
+    _permission: 'access content'

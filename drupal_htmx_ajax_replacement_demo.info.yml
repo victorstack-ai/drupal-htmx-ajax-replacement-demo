@@ -1,0 +1,5 @@
+name: 'HTMX Ajax Replacement Demo'
+type: module
+description: 'Demonstrates the use of HTMX as a modern replacement for Drupal Core Ajax API.'
+package: Experimental
+core_version_requirement: ^10.3 || ^11

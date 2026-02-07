@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for HTMX Ajax Replacement Demo.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function drupal_htmx_ajax_replacement_demo_theme() {
+  return [
+    'htmx_demo' => [
+      'variables' => [
+        'content' => NULL,
+      ],
+    ],
+  ];
+}
