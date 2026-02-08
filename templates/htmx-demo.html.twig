@@ -6,25 +6,42 @@
     for simple interactions. Instead of sending JSON commands, the server returns HTML.
   </p>
 
-  <div class="card">
-    <h3>Demo: Click to Load</h3>
-    <p>Clicking the button below sends a request to <code>/htmx-demo/time</code>. HTMX swaps the response into the container below.</p>
-    
-    <!-- HTMX Attributes:
-         hx-get: The URL to fetch.
-         hx-target: Where to put the response.
-         hx-swap: How to swap it (innerHTML is default, but explicit here). 
-    -->
-    <button type="button" 
-            class="button button--primary"
-            hx-get="/htmx-demo/time" 
-            hx-target="#time-container" 
-            hx-swap="innerHTML">
-      Get Server Time (HTMX)
-    </button>
-    
-    <div id="time-container" style="margin-top: 20px; min-height: 60px; border: 1px dashed #ccc; padding: 10px; display: flex; align-items: center; justify-content: center;">
-      <em>Time will appear here...</em>
+  <div style="display: flex; gap: 20px;">
+    <!-- Column 1: HTMX -->
+    <div class="card" style="flex: 1; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+      <h3>Modern: HTMX</h3>
+      <p>Clicking the button below sends a request to <code>/htmx-demo/time</code>. HTMX intercepts the click, fetches HTML, and swaps it into the container.</p>
+      
+      <!-- HTMX Attributes:
+           hx-get: The URL to fetch.
+           hx-target: Where to put the response.
+           hx-swap: How to swap it (innerHTML is default, but explicit here). 
+      -->
+      <button type="button" 
+              class="button button--primary"
+              hx-get="/htmx-demo/time" 
+              hx-target="#time-container" 
+              hx-swap="innerHTML">
+        Get Server Time (HTMX)
+      </button>
+      
+      <div id="time-container" style="margin-top: 20px; min-height: 60px; border: 1px dashed #ccc; padding: 10px; display: flex; align-items: center; justify-content: center;">
+        <em>Time will appear here...</em>
+      </div>
+    </div>
+
+    <!-- Column 2: Drupal Ajax -->
+    <div class="card" style="flex: 1; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9;">
+      <h3>Legacy: Drupal Ajax</h3>
+      <p>Clicking the link below uses <code>Drupal.ajax</code> (jQuery). It expects a JSON response with commands.</p>
+      
+      <p>
+        <a href="/htmx-demo/time-ajax" class="use-ajax button">Get Server Time (Legacy Ajax)</a>
+      </p>
+      
+      <div id="time-container-ajax" style="margin-top: 20px; min-height: 60px; border: 1px dashed #ccc; padding: 10px; display: flex; align-items: center; justify-content: center;">
+        <em>Time will appear here...</em>
+      </div>
     </div>
   </div>
 

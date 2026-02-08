@@ -3,6 +3,8 @@
 namespace Drupal\drupal_htmx_ajax_replacement_demo\Controller;
 
 use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\HtmlCommand;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -61,6 +63,7 @@ class HtmxDemoController extends ControllerBase {
       '#theme' => 'htmx_demo',
       '#attached' => [
         'library' => [
+          'core/drupal.ajax',
           'drupal_htmx_ajax_replacement_demo/htmx',
         ],
       ],
@@ -85,6 +88,25 @@ class HtmxDemoController extends ControllerBase {
       '</div>';
 
     return new Response($html);
+  }
+
+  /**
+   * Returns a server timestamp via legacy Drupal Ajax.
+   *
+   * @return \Drupal\Core\Ajax\AjaxResponse
+   *   The Ajax response.
+   */
+  public function timeAjax() {
+    $time = $this->time->getCurrentTime();
+    $formatted = $this->dateFormatter->format($time, 'long');
+
+    $html = '<div class="messages messages--warning" style="margin-top: 1em; padding: 1em; background: #fff4e5; border: 1px solid #f5c6cb; color: #663c00;">' .
+      $this->t('Server time updated via jQuery Ajax: @time', ['@time' => $formatted]) .
+      '</div>';
+
+    $response = new AjaxResponse();
+    $response->addCommand(new HtmlCommand('#time-container-ajax', $html));
+    return $response;
   }
 
 }

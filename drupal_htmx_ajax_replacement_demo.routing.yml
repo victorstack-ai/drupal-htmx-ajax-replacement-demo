@@ -12,3 +12,10 @@ drupal_htmx_ajax_replacement_demo.time:
     _controller: '\Drupal\drupal_htmx_ajax_replacement_demo\Controller\HtmxDemoController::time'
   requirements:
     _permission: 'access content'
+
+drupal_htmx_ajax_replacement_demo.time_ajax:
+  path: '/htmx-demo/time-ajax'
+  defaults:
+    _controller: '\Drupal\drupal_htmx_ajax_replacement_demo\Controller\HtmxDemoController::timeAjax'
+  requirements:
+    _permission: 'access content'
